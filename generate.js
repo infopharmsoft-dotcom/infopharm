@@ -478,5 +478,16 @@ const indexHtml = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(DIST, 'index.html'), indexHtml, 'utf8');
 fs.writeFileSync(path.join(DIST, 'google47c6bdf791ecbc38.html'), 'google-site-verification: google47c6bdf791ecbc38.html', 'utf8');
-
+// ── نسخ أو إنشاء app-ads.txt داخل dist ──
+const appAdsSource = path.join(__dirname, 'app-ads.txt');
+const appAdsDest   = path.join(DIST, 'app-ads.txt');
+if (fs.existsSync(appAdsSource)) {
+  fs.copyFileSync(appAdsSource, appAdsDest);
+} else {
+  fs.writeFileSync(
+    appAdsDest,
+    'google.com, pub-2347123954062009, DIRECT, f08c47fec0942fa0\n',
+    'utf8'
+  );
+}
 console.log(`\n🎉 تم توليد ${count} صفحة بنجاح!`);
